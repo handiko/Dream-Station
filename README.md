@@ -2,6 +2,8 @@
 
 *Hi, My name is Handiko, YB1SDL. This station doesn't exist yet. But if I could start from an empty lot in Indonesia, with two towers and DX contests in mind, this is what I'd build.*
 
+**[>> 3D Viewer <<](https://handiko.github.io/Dream-Station/station_3d.html)**
+
 ![The whole station from the west](images/overview.jpg)
 
 ---
