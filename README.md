@@ -196,7 +196,7 @@ In theory, one antenna spends 9.5 % of the time in fades deeper than 10 dB. Two 
 
 ## Part 8: what it looks like from the ground
 
-Numbers are nice, but I wanted to know what I'd be *living* with. So this station also exists as a 3D model, with the towers, booms and elements close to their real sizes.
+Numbers are nice, but I wanted to know what I'd be *living* with. So this station also exists as a 3D model, with the towers, booms and elements close to their real sizes. Open [station_3d.html](station_3d.html) in a browser to walk around it and turn the antennas yourself.
 
 From the road:
 
