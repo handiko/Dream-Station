@@ -28,6 +28,7 @@ button[aria-pressed=true]{background:var(--ink);color:#fff}
 .r b{float:right;font-weight:600}
 input[type=range]{width:100%;height:32px;accent-color:var(--hot);display:block}
 #panel p{font-size:14px;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line)}
+#about{position:fixed;left:16px;bottom:72px;display:flex;align-items:center;min-height:44px;padding:0 14px;background:var(--panel);border:1px solid var(--line);border-radius:4px;color:var(--ink);font-weight:500;font-size:15px;text-underline-offset:3px}
 #wait{position:fixed;inset:45% 16px auto;text-align:center;font-size:18px}
 @media(max-width:640px){h1{font-size:18px;width:130px}h1 small{display:none}#panel{width:220px;right:10px;top:8px;max-height:62%}}
 </style></head><body>
@@ -42,6 +43,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--hot);display:block}
 <label><input type="checkbox" id="tn">Future neighbour houses</label>
 <p>Lengths, heights and positions follow the plan. Boom sections, tube diameters, element spacing along the booms, tower steel and house are typical values, not manufacturer drawings. Far away, thin tubes are drawn at least one pixel wide.</p>
 </div></details>
+<a id="about" href="https://handiko.github.io/Dream-Station/" target="_blank" rel="noopener">Read about this station</a>
 <nav id="views" aria-label="Viewpoints"></nav>
 <div id="wait">Loading the 3D scene…</div>
 <script>/* three.js r128, MIT License, threejs.org */
@@ -1258,7 +1260,7 @@ let go=null,cur=0;const place=(i,snap)=>{cur=i;const[,p,t]=VW[i],to=P(...t);let 
  if(snap||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(from);ctl.target.copy(to);ctl.update()}else go={a:cam.position.clone(),b:from,c:ctl.target.clone(),d:to,t:performance.now()};wake()};
 $('views').innerHTML=VW.map((x,i)=>`<button id="v${i}">${x[0]}</button>`).join('');VW.forEach((_,i)=>$('v'+i).onclick=()=>place(i));
 let live=0;const q=new V3();
-function draw(){const w=innerWidth,h=innerHeight,on=$('tl').checked;ren.render(sc,cam);const pr=$('panel').getBoundingClientRect(),used=[[pr.x,pr.y,pr.width,pr.height]],el=$('tags').children;
+function draw(){const w=innerWidth,h=innerHeight,on=$('tl').checked;ren.render(sc,cam);const pr=$('panel').getBoundingClientRect(),ar=$('about').getBoundingClientRect(),used=[[pr.x,pr.y,pr.width,pr.height],[ar.x,ar.y,ar.width,ar.height]],el=$('tags').children;
  tags.map((t,i)=>{q.copy(t.p);t.par.localToWorld(q);const d=q.distanceTo(cam.position);q.project(cam);return{i,d,x:(q.x+1)*w/2,y:(1-q.y)*h/2,z:q.z}}).sort((a,b)=>a.d-b.d).forEach(o=>{const s=el[o.i],W=s.offsetWidth||150,bx=[o.x-W/2-3,o.y-36,W+6,26];
   const ok=on&&o.z<1&&o.x>0&&o.x<w&&o.y>56&&o.y<h-70&&!used.some(u=>u[0]<bx[0]+bx[2]&&u[0]+u[2]>bx[0]&&u[1]<bx[1]+bx[3]&&u[1]+u[3]>bx[1]);
   if(ok)used.push(bx);s.style.visibility=ok?'visible':'hidden';s.style.transform=`translate(${o.x-W/2}px,${o.y-33}px)`})}
