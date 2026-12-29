@@ -1,6 +1,8 @@
 # My Dream HF Contest Station: Two Towers, Eleven Antennas, One Suburban Lot
 
-*This station doesn't exist yet. But if I could start from an empty lot in Indonesia, with two towers and DX contests in mind, this is what I'd build.*
+*Hi, My name is Handiko, YB1SDL. This station doesn't exist yet. But if I could start from an empty lot in Indonesia, with two towers and DX contests in mind, this is what I'd build.*
+
+**[>> 3D Viewer <<](https://handiko.github.io/Dream-Station/station_3d.html)**
 
 ![The whole station from the west](images/overview.jpg)
 
@@ -196,7 +198,7 @@ In theory, one antenna spends 9.5 % of the time in fades deeper than 10 dB. Two 
 
 ## Part 8: what it looks like from the ground
 
-Numbers are nice, but I wanted to know what I'd be *living* with. So this station also exists as a 3D model, with the towers, booms and elements close to their real sizes. Open [station_3d.html](station_3d.html) in a browser to walk around it and turn the antennas yourself.
+Numbers are nice, but I wanted to know what I'd be *living* with. So this station also exists as a 3D model, with the towers, booms and elements close to their real sizes. Open **[station_3d.html](https://handiko.github.io/Dream-Station/station_3d.html)** in a browser to walk around it and turn the antennas yourself.
 
 From the road:
 
