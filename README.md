@@ -1,6 +1,6 @@
 # My Dream HF Contest Station: Two Towers, Eleven Antennas, One Suburban Lot
 
-*This station doesn't exist yet. But if I could start from an empty lot in Indonesia, with two towers and DX contests in mind, this is what I'd build.*
+*Hi, My name is Handiko, YB1SDL. This station doesn't exist yet. But if I could start from an empty lot in Indonesia, with two towers and DX contests in mind, this is what I'd build.*
 
 ![The whole station from the west](images/overview.jpg)
 
