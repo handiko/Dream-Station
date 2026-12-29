@@ -80,10 +80,20 @@ The house goes in the south-east, out of the way of both.
 | 17/12 m, 2 elements each (OB4-2WARC) | 41 m | B | Rotates, same mast |
 | Tribander OB21-3 | 37.5 m | B | Rotates, same mast |
 | JA/NA stack, 2 × OB16-3 | 30 m and 16 m | B | Fixed on 30° |
-| 30 m dipole | 24 m | between | Fixed |
+| 30 m tube dipole | 27 m | A | Fixed on 320° / 140° |
 | 160 m sloping wire | 32 m down to the ground | between | Fixed |
 
 Only **two rotators** in the whole station, one on top of each tower. Everything below them stays where it is, so there's no ring rotator halfway up a tower waiting to break on a contest weekend.
+
+### The 30 m dipole, second attempt
+
+My first idea was a wire dipole hanging between the towers. Then I thought about the coax. A feedline pulling down in the middle of a tight wire, moving in the wind day and night, is a break waiting to happen.
+
+So 30 m now gets a **fixed dipole made of aluminium tubing**, about 14.2 m long, on a short bracket on Tower A. It sits at 27 m, exactly halfway between the two EU yagis, and the coax runs straight down the tower. It's parallel to their elements, so I checked if they mind: the EU stack changes by **0.3 dB at most**. I can live with that.
+
+![The fixed 30 m tube dipole on Tower A](images/dipole_30m.jpg)
+
+It favours Europe on one side and Australia on the other. Japan falls near the weak ends, but Japan is easy :)
 
 ### Is the height worth it?
 
@@ -221,7 +231,7 @@ To me it's beautiful. I'm aware the neighbours may use another word.
 This is the honest part.
 
 - **The towers aren't designed.** My sketch has a 0.5 m wide top and a base of about 3 m. A structural engineer has to do the real thing, with the real soil and the real wind.
-- **The loads are serious.** At 130 km/h the antennas alone push with about **3.5 kN** on Tower A and **4.5 kN** on Tower B (with the OB21-3). The arms, the masts and the towers themselves come on top of that.
+- **The loads are serious.** At 130 km/h the antennas alone push with about **3.8 kN** on Tower A and **4.5 kN** on Tower B (with the OB21-3). The arms, the masts and the towers themselves come on top of that.
 - **A 40 m tower doesn't fit inside a 30 × 40 m lot if it falls.** That's the real reason the steel and the foundation are the last place to save money.
 - **The gain numbers are from simplified yagis**, not from OptiBeam's own files. I trust the *differences* more than the absolute values.
 - **The OB21-3 hasn't been modelled.** The interaction numbers used a smaller tribander, with Tower B half a metre closer to the corner. I expect small changes, but expecting isn't testing.
