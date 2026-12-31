@@ -33,7 +33,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--hot);display:block}
 @media(max-width:640px){h1{font-size:18px;width:130px}h1 small{display:none}#panel{width:220px;right:10px;top:8px;max-height:62%}}
 </style></head><body>
 <div id="stage"></div><div id="tags" aria-hidden="true"></div>
-<h1>My Future Dream Station<small>30 × 40 m plot. Drag to turn, scroll or pinch to zoom, right-drag to move.</small></h1>
+<h1>My Future Dream Station (YB1SDL)<small>30 × 40 m plot. Drag to turn, scroll or pinch to zoom, right-drag to move.</small></h1>
 <details id="panel"><summary>Adjust the station</summary><div>
 <label class="r" for="ra">Tower A beam heading <b id="oa"></b><input type="range" id="ra" min="0" max="359" value="320"></label>
 <label class="r" for="rb">Tower B beam heading <b id="ob"></b><input type="range" id="rb" min="0" max="359" value="30"></label>
@@ -41,7 +41,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--hot);display:block}
 <label><input type="checkbox" id="tk">Thicker tubes (3×), easier to see</label>
 <label><input type="checkbox" id="tc">Turning circles and 5 m limit</label>
 <label><input type="checkbox" id="tn">Future neighbour houses</label>
-<p>Lengths, heights and positions follow the plan. Boom sections, tube diameters, element spacing along the booms, tower steel and house are typical values, not manufacturer drawings. Far away, thin tubes are drawn at least one pixel wide.</p>
+<p>Lengths, heights and positions follow the plan. The towers use the face widths of the Create Design KT45SR and KT35SR; their bracing, the arms and the foundations are simplified. Boom sections, tube diameters, element spacing and the house are typical values. Far away, thin tubes are drawn at least one pixel wide.</p>
 </div></details>
 <a id="about" href="https://handiko.github.io/Dream-Station/" target="_blank" rel="noopener">Read about this station</a>
 <nav id="views" aria-label="Viewpoints"></nav>
@@ -1107,7 +1107,9 @@ input[type=range]{width:100%;height:32px;accent-color:var(--hot);display:block}
 const $=i=>document.getElementById(i),R=Math.PI/180,V3=THREE.Vector3;
 // plan coordinates: e = metres east, n = metres north of the SW corner, u = height
 const P=(e,n,u=0)=>new V3(e-15,u,20-n);
-const TA={e:26,n:32,h:40,base:3,head:320},TB={e:3.5,n:3.5,h:36,base:2.8,head:30};
+// Create Design towers: KT45SR (A) and KT35SR (B); face widths by depth below the top, from the maker's section table
+const TA={e:26,n:32,h:44.5,base:4.64,head:320,name:'Tower A: KT45SR, 44.5 m'},TB={e:3.5,n:3.5,h:33.4,base:2.78,head:30,name:'Tower B: KT35SR, 33.4 m'};
+const JD=[0,2.44,4.88,7.32,9.76,12.2,14.64,17.08,19.5,21.9,27.4,32.9,38.4,43.9],JW=[.41,.51,.655,.795,.935,1.09,1.24,1.39,1.54,1.75,2.27,2.78,3.71,4.64];
 let ren;
 try{ren=new THREE.WebGLRenderer({antialias:true})}catch(x){$('wait').textContent='This browser cannot show 3D graphics.';throw x}
 ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.outputEncoding=THREE.sRGBEncoding;
@@ -1148,8 +1150,6 @@ const spun=(p,head)=>{const g=new THREE.Group();g.position.copy(p);g.rotation.y=
 const el=(pos,len,d)=>({pos,len,d}),D20=[35,28,20,12],D15=[28,22,15,10],D10=[22,16,10];
 const OB16={boom:10.1,sq:76,els:[...[[.05,10.92],[2.75,10.25],[5.75,9.95],[9.85,9.45]].map(a=>el(...a,D20)),...[[.6,7.2],[3.15,6.85],[6.2,6.6],[9.4,6.3]].map(a=>el(...a,D15)),
  ...[[1.25,5.35],[2.3,5.05],[3.6,4.9],[4.55,4.85],[5.3,4.82],[6.75,4.75],[7.75,4.7],[8.75,4.6]].map(a=>el(...a,D10))]};
-const OB21={boom:14.1,sq:100,truss:1.3,els:[...[[.05,11.06],[2.7,10.3],[5.6,10],[9.5,9.8],[13.95,9.4]].map(a=>el(...a,D20)),...[[.65,7.25],[3.1,6.85],[6.1,6.65],[9.95,6.5],[13.5,6.25]].map(a=>el(...a,D15)),
- ...[[1.35,5.35],[2.25,5.05],[3.55,4.92],[4.5,4.88],[5.15,4.85],[6.65,4.8],[7.7,4.78],[8.7,4.75],[10.5,4.7],[11.6,4.65],[12.75,4.6]].map(a=>el(...a,D10))]};
 const WARC={boom:3.5,sq:50,els:[el(.05,8.52,D20),el(2.75,7.85,D20),el(.75,6.15,D15),el(3.42,5.65,D15)]};
 const OB340={boom:9,sq:100,truss:1.2,els:[14.86,14.3,13.7].map((l,i)=>({...el([.06,4.25,8.94][i],l,[60,50,40,30,20]),coil:.62,guy:.8}))};
 function yagi(g,a,y,z,k){const b=batch(g),s=a.sq/1000,z0=z+a.boom/2;
@@ -1173,43 +1173,51 @@ function flag(g,y,k){const b=batch(g);b.tube(mat.glass,v(0,y,4.65),v(0,y,-4.65),
   for(const z of[f,r])b.tube(mat.black,v(-w,y+.075,z),v(w,y+.075,z),.004*k);
   b.tube(mat.box,v(0,y+.02,r-.1),v(0,y+.12,r-.1),.1,SQ)}
  b.tube(mat.box,v(0,y-.2,.12),v(0,y-.02,.12),.18,SQ);b.done()}
-// ---- lattice towers
-const wide=(t,y)=>{const top=.5,par=t.h-6;return y>=par?top:top+(t.base-top)*(par-y)/par};
-function tower(g,t){const b=batch(g),C=[[-1,-1],[1,-1],[1,1],[-1,1]],at=(i,y)=>{const w=wide(t,y)/2;return v(C[i%4][0]*w,y+.35,C[i%4][1]*w)};
- let y=0,n=0;while(y<t.h-.05){const w=wide(t,y),st=Math.min(t.h-y,Math.max(.6,w*.72)),y2=t.h-y-st<.35?t.h:y+st,leg=y<t.h*.35?.12:y<t.h*.7?.1:.07,br=w>1.4?.06:w>.8?.05:.04;
-  for(let i=0;i<4;i++){b.tube(mat.steel,at(i,y),at(i,y2),leg,LG,[Math.PI,Math.PI/2,0,-Math.PI/2][i]);
-   b.tube(mat.steel,at(i,y2),at(i+1,y2),br,LG);b.tube(mat.steel,at(i,y),at(i+1,y2),br,LG);b.tube(mat.steel,at(i+1,y),at(i,y2),br,LG)}
-  y=y2;n++}
- for(let s=.6;s<t.h-1;s+=.35){const w=wide(t,s)/2-.12;b.tube(mat.steel,v(-.17,s+.35,w),v(.17,s+.35,w),.018)}
- for(const q of[-.17,.17])for(let s=.3;s<t.h-1.2;s+=1)b.tube(mat.steel,v(q,s+.35,wide(t,s)/2-.12),v(q,s+1.35,wide(t,s+1)/2-.12),.03);
- for(let s=0;s<t.h-1;s+=2){const f=z=>wide(t,z)/2-.1;for(const o of[0,.045,.09])b.tube(mat.black,v(-f(s)+o,s+.35,f(s)-.05),v(-f(s+2)+o,Math.min(t.h,s+2)+.35,f(s+2)-.05),.028)}
- b.tube(mat.steel,v(0,t.h+.33,0),v(0,t.h+.36,0),.62,SQ);b.tube(mat.steel,v(0,t.h-2,0),v(0,t.h-1.97,0),.5,SQ);
- b.tube(mat.box,v(0,t.h-1.97,0),v(0,t.h-1.6,0),.21);b.done();
- const box=(w,h,d,m,x,yy,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,yy,z);q.castShadow=q.receiveShadow=true;g.add(q)};
- for(const[i,j]of C)box(.75,.4,.75,mat.conc,i*t.base/2,.18,j*t.base/2);
- box(.6,.8,.3,mat.box,t.base/2-.55,1.5,t.base/2+.05)}
-function arm(g,t,y){const b=batch(g),w=wide(t,y)/2,yy=y-.28,tip=v(0,yy,-7.35),lo=y-2.6,wl=wide(t,lo)/2;
- for(const q of[-1,1]){b.tube(mat.steel,v(q*w,yy,-w),tip,.075,LG);b.tube(mat.steel,v(q*wl,lo,-wl),v(q*w*.25,yy,-6),.065,LG);
-  b.tube(mat.steel,v(q*w*.75,yy,-2.2),v(-q*w*.52,yy,-4),.045,LG);b.tube(mat.steel,v(q*wl*.62,(lo+yy)/2-.15,-3.1),v(q*w*.62,yy,-3.1),.045,LG)}
- b.tube(mat.steel,v(-w*.62,yy,-3.1),v(w*.62,yy,-3.1),.045,LG);b.tube(mat.steel,v(0,yy,-6.8),v(0,y,-6.8),.14,SQ);b.done()}
-function dipole30(g,t,y,k){const b=batch(g),h=7.1,d=[40,35,30,25,20,16],z=-.9,w=wide(t,y)/2; // fixed tube dipole on a short bracket, between the two EU yagis
+// ---- triangular lattice towers: two legs on the front face (towards the fixed yagis), one leg at the back
+const wide=(t,y)=>{const d=Math.max(0,t.h-y);for(let i=1;i<JD.length;i++)if(d<=JD[i])return JW[i-1]+(JW[i]-JW[i-1])*(d-JD[i-1])/(JD[i]-JD[i-1]);return JW[JW.length-1]};
+const FR=.2887,LEG=[[-.5,-FR],[.5,-FR],[0,2*FR]];
+function tower(g,t){const b=batch(g),at=(i,y)=>{const w=wide(t,y);return v(LEG[i%3][0]*w,y,LEG[i%3][1]*w)},mid=(p,q,f)=>p.clone().lerp(q,f);
+ const js=JD.map(d=>t.h-d).filter(y=>y>.45);
+ for(let k=0;k<js.length-1;k++){const hi=js[k],lo=js[k+1],up=JD[k+1]<22,n=up?4:3,leg=up?(k<4?.055:.065):(k<10?.0763:k<11?.0891:.1016),br=up?(k<4?.022:k<7?.027:.034):(k<11?.036:.045);
+  for(let i=0;i<3;i++){b.tube(mat.steel,at(i,lo),at(i,hi),leg,up?SQ:CY);if(!up)b.tube(mat.steel,at(i,lo).add(v(0,-.03,0)),at(i,lo).add(v(0,.03,0)),leg*2);
+   for(let m=0;m<n;m++){const y1=lo+(hi-lo)*m/n,y2=lo+(hi-lo)*(m+1)/n;b.tube(mat.steel,at(i,y1),at(i+1,y2),br);b.tube(mat.steel,at(i+1,y1),at(i,y2),br);if(!up||m===0)b.tube(mat.steel,at(i,y1),at(i+1,y1),br)}}}
+ for(let i=0;i<3;i++){b.tube(mat.steel,at(i,t.h),at(i+1,t.h),.04);b.tube(mat.steel,at(i,.1),at(i,.5),.12)}
+ // outside ladder on one back face, up to section 5R; cables down the back leg
+ const lad=(y,o)=>{const p=mid(at(1,y),at(2,y),.5),d=at(2,y).sub(at(1,y)).normalize();return p.add(d.clone().multiplyScalar(o)).add(v(-d.z,0,d.x).multiplyScalar(-.16))},topL=t.h-9.8;
+ for(let y=1;y<topL-1;y+=1)for(const o of[-.175,.175])b.tube(mat.steel,lad(y,o),lad(y+1,o),.035);
+ for(let y=1.1;y<topL-1;y+=.39)b.tube(mat.steel,lad(y,-.175),lad(y,.175),.0175);
+ for(let y=.6;y<t.h-2;y+=2)for(const o of[-.045,0,.045]){const f=q=>at(2,q).add(v(o,0,-.1));b.tube(mat.black,f(y),f(Math.min(t.h-1.5,y+2)),.028)}
+ for(const y of[t.h,t.h-1.7])b.tube(mat.steel,v(0,y-.015,0),v(0,y+.015,0),.34);
+ b.tube(mat.box,v(0,t.h-1.68,0),v(0,t.h-1.32,0),.21);b.done();
+ const box=(w,h,d,m,x,yy,z)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.set(x,yy,z);q.castShadow=q.receiveShadow=true;g.add(q)},w0=wide(t,.5);
+ for(const[i,k]of LEG)box(.9,.3,.9,mat.conc,i*w0,.12,k*w0)}
+const YOFF=6.3; // fixed yagi centre, metres in front of the tower axis
+function arm(g,t,y){const b=batch(g),yy=y-.28,w=wide(t,yy)/2,z0=-2*FR*w,tip=-YOFF-.55,lo=y-2.5,wl=wide(t,lo)/2,zl=-2*FR*wl,cx=z=>w*(1-(z-z0)/(tip-z0))+.02;
+ for(const q of[-1,1]){b.tube(mat.steel,v(q*w,yy,z0),v(0,yy,tip),.075,LG);b.tube(mat.steel,v(q*wl,lo,zl),v(q*cx(-5.4),yy,-5.4),.065,LG);
+  b.tube(mat.steel,v(q*cx(-1.6),yy,-1.6),v(-q*cx(-3.2),yy,-3.2),.045,LG);b.tube(mat.steel,v(q*(wl+(cx(-5.4)-wl)*.5),(lo+yy)/2,(zl-5.4)/2),v(q*cx((zl-5.4)/2),yy,(zl-5.4)/2),.045,LG)}
+ b.tube(mat.steel,v(-cx(-3.2),yy,-3.2),v(cx(-3.2),yy,-3.2),.045,LG);b.tube(mat.steel,v(0,yy,-YOFF),v(0,y,-YOFF),.14,SQ);b.done()}
+function dipole30(g,t,y,k){const b=batch(g),h=7.1,d=[40,35,30,25,20,16],z=-.95,w=wide(t,y)/2,zf=-2*FR*w; // fixed tube dipole on a short bracket, between the two EU yagis
  for(const q of[-1,1]){d.forEach((x,i)=>b.tube(mat.alu,v(q*h*i/6,y,z),v(q*h*(i+1)/6,y,z),x/1000*k));
-  b.tube(mat.steel,v(q*w,y-.08,-w),v(q*w*.5,y-.08,z),.06,SQ);b.tube(mat.steel,v(q*w,y-.75,-w-.03),v(q*w*.5,y-.1,z),.045,SQ)}
+  b.tube(mat.steel,v(q*w,y-.08,zf),v(q*w*.5,y-.08,z),.06,SQ);b.tube(mat.steel,v(q*w,y-.75,zf),v(q*w*.5,y-.1,z),.045,SQ)}
  b.tube(mat.steel,v(-w*.8,y-.08,z),v(w*.8,y-.08,z),.07,SQ);b.tube(mat.black,v(-.3,y,z),v(.3,y,z),.075*Math.min(k,2),SQ);
  b.tube(mat.box,v(0,y-.32,z),v(0,y-.12,z),.13,SQ);b.done()}
-const mast=(g,a,b)=>{const q=batch(g);q.tube(mat.steel,v(0,a,0),v(0,b,0),.089);q.done()};
+// one thin wire behind each tower, with a capacitor box at its foot, to make the steel "invisible" on 160 m
+function detune(g,t,y,k){const b=batch(g),z=u=>wide(t,u)*2*FR+1;b.tube(mat.steel,v(0,y,z(y)-1),v(0,y,z(y)),.04);
+ let p=v(0,y,z(y));for(let i=1;i<=8;i++){const u=y+(1.2-y)*i/8,q=v(0,u,z(y)+(z(1.2)-z(y))*i/8);b.tube(mat.copper,p,q,.004*k);p=q}
+ b.tube(mat.box,v(0,.7,z(1.2)),v(0,1.2,z(1.2)),.35,SQ);b.tube(mat.steel,v(0,0,z(1.2)),v(0,.7,z(1.2)),.05);b.done()}
+const mast=(g,a,b)=>{const q=batch(g);q.tube(mat.steel,v(0,a,0),v(0,b,0),.061);q.done()};
 // ---- station
 const S=new THREE.Group();sc.add(S);let ga,gb,tags=[];
 const tag=(txt,par,x,y,z)=>tags.push({txt,par,p:v(x,y,z)});
 function station(k){S.traverse(o=>o.isInstancedMesh&&o.dispose());S.clear();tags=[];
- for(const[t,hs,nm]of[[TA,[34,20],'EU'],[TB,[30,16],'JA']]){const g=spun(P(t.e,t.n),t.head);S.add(g);tower(g,t);
-  hs.forEach(h=>{yagi(g,OB16,h,-6.8,k);arm(g,t,h);tag(`${nm} OB16-3 fixed ${t.head}°, ${h} m`,g,0,h+.4,-6.8)});
+ for(const[t,hs,nm]of[[TA,[34,20],'EU'],[TB,[21],'JA/NA']]){const g=spun(P(t.e,t.n),t.head);S.add(g);tower(g,t);
+  hs.forEach(h=>{yagi(g,OB16,h,-YOFF,k);arm(g,t,h);tag(`${nm} OB16-3 fixed ${t.head}°, ${h} m`,g,0,h+.4,-YOFF)});detune(g,t,t===TA?20:26,k);tag('Detuning wire, 160 m',g,0,8,wide(t,8)*.577+1);
   if(t===TA){dipole30(g,t,27,k);tag('30 m tube dipole, fixed, 27 m',g,-3.5,27.2,-.9)}}
  ga=spun(P(TA.e,TA.n),+$('ra').value);gb=spun(P(TB.e,TB.n),+$('rb').value);S.add(ga,gb);
- mast(ga,38.4,47.1);yagi(ga,OB340,41.5,-.12,k);dipole80(ga,46,k);
- mast(gb,34.4,44.1);yagi(gb,OB21,37.5,-.12,k);yagi(gb,WARC,41,-.1,k);flag(gb,44,k);
- tag('80 m rotary dipole, 46 m',ga,0,46.9,0);tag('40 m 3-element yagi, 41.5 m',ga,0,42.4,-3.5);
- tag('RX flag 160/80 m, 44 m',gb,0,44.8,0);tag('17/12 m, 41 m',gb,3,41.3,0);tag('OB21-3 rotating, 37.5 m',gb,0,38,-5);
+ mast(ga,42.8,49.1);yagi(ga,OB340,45,-.12,k);dipole80(ga,48,k);
+ mast(gb,31.7,38.1);yagi(gb,OB16,34,-.12,k);yagi(gb,WARC,36,-.1,k);flag(gb,38,k);
+ tag('80 m rotary dipole, 48 m',ga,0,48.9,0);tag('40 m 3-element yagi, 45 m',ga,0,45.9,-3.5);
+ tag('RX flag 160/80 m, 38 m',gb,0,38.7,0);tag('17/12 m, 36 m',gb,3,36.3,0);tag('OB16-3 rotating, 34 m',gb,0,34.4,-4);
  const b=batch(S),A=P(TA.e,TA.n),B=P(TB.e,TB.n),mix=(f,y,sag)=>A.clone().lerp(B,f).setY(y-sag*4*f*(1-f));
  const line=(m,f0,f1,y,s,d)=>{for(let i=0;i<10;i++)b.tube(m,mix(f0+(f1-f0)*i/10,y,s),mix(f0+(f1-f0)*(i+1)/10,y,s),d)};
  line(mat.rope,.01,.99,32,.5,.008*k);
@@ -1221,7 +1229,7 @@ function station(k){S.traverse(o=>o.isInstancedMesh&&o.dispose());S.clear();tags
   for(let s=1;s<r;s+=.5){const e=2+x*s,m=37+n*s;if(e>9.6&&e<28.4&&m<13.4&&m>2.6){r=s;break}}b.tube(mat.copper,P(2,37,.05),P(2+x*r,37+n*r,.05),.006*k)}
  b.done(false);
  tag('160 m wire, 38 m long',S,top.x*.5+bot.x*.5,15.5,top.z*.5+bot.z*.5);
- tag('Tower A, 40 m',S,A.x,3.2,A.z);tag('Tower B, 36 m',S,B.x,3.2,B.z);tag('160 m matching box',S,bot.x,1.8,bot.z);
+ tag(TA.name,S,A.x,3.2,A.z);tag(TB.name,S,B.x,3.2,B.z);tag('160 m matching box',S,bot.x,1.8,bot.z);
  $('tags').innerHTML=tags.map(t=>`<span>${t.txt}</span>`).join('')}
 // ---- land, house and surroundings
 const solid=(w,h,d,m,e,n,u,par=sc)=>{const q=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);q.position.copy(P(e,n,u+h/2));q.castShadow=q.receiveShadow=true;par.add(q);return q};
@@ -1255,10 +1263,10 @@ const N=new THREE.Group();N.visible=false;sc.add(N);{const cs=['#e9dcc3','#dfe5e
   for(const x of[-3,2.5]){solid(1.5,1.2,.1,glassM,e+x,n-5.02,1,N);solid(1.5,1.2,.1,glassM,e+x,n+5.02,1,N)}i++}}
 const Z=new THREE.Group();Z.visible=false;sc.add(Z);{const ln=(pts,c,dash)=>{const g=new THREE.BufferGeometry().setFromPoints(pts),l=new THREE.Line(g,dash?new THREE.LineDashedMaterial({color:c,dashSize:1,gapSize:.7}):new THREE.LineBasicMaterial({color:c}));if(dash)l.computeLineDistances();Z.add(l)};
  ln([[-5,-5],[35,-5],[35,45],[-5,45],[-5,-5]].map(([e,n])=>P(e,n,.1)),'#c8371e',1);
- for(const[t,r]of[[TA,8.8],[TB,8.2]]){const m=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.MeshBasicMaterial({color:'#c8371e',transparent:true,opacity:.22,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(P(t.e,t.n,.09));Z.add(m);
+ for(const[t,r]of[[TA,8.8],[TB,7.3]]){const m=new THREE.Mesh(new THREE.CircleGeometry(r,64),new THREE.MeshBasicMaterial({color:'#c8371e',transparent:true,opacity:.22,depthWrite:false}));m.rotation.x=-Math.PI/2;m.position.copy(P(t.e,t.n,.09));Z.add(m);
   ln([...Array(65)].map((_,i)=>P(t.e+r*Math.cos(i*Math.PI/32),t.n+r*Math.sin(i*Math.PI/32),.12)),'#c8371e')}}
 // ---- viewpoints
-const VW=[['Overview',[-66,-4,36],[8,17,22]],['From the road',[8,-19,1.7],[13,16,22]],['In the garden',[12,19,1.7],[22,33,24]],['Next door, north',[8,49,1.7],[20,27,22]],['Side, heights',[72,-38,22],[15,18,23]],['From above',[15,14,105],[15,20,0]],['Tower A top',[6,20,45],[25.5,33,39]],['Tower B top',[-13,-9,43],[4.5,5,36]],['EU arm, close',[15,24,33],[23,34.5,33.6]]];
+const VW=[['Overview',[-66,-4,36],[8,17,22]],['From the road',[8,-19,1.7],[13,16,22]],['In the garden',[12,19,1.7],[22,33,24]],['Next door, north',[8,49,1.7],[20,27,22]],['Side, heights',[72,-38,22],[15,18,23]],['From above',[15,14,105],[15,20,0]],['Tower A top',[6,20,48],[25.5,33,42]],['Tower B top',[-13,-9,38],[4.5,5,32.5]],['EU arm, close',[15,24,33],[23,34.5,33.6]]];
 let go=null,cur=0;const place=(i,snap)=>{cur=i;const[,p,t]=VW[i],to=P(...t);let from=P(...p);const a=innerWidth/innerHeight;if(a<1&&p[2]>3)from=to.clone().add(from.sub(to).multiplyScalar(Math.min(1.2,1.12/a)));
  document.querySelectorAll('#views button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
  if(snap||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(from);ctl.target.copy(to);ctl.update()}else go={a:cam.position.clone(),b:from,c:ctl.target.clone(),d:to,t:performance.now()};wake()};
